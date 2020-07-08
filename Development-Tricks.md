@@ -19,3 +19,7 @@ https://doc.qt.io/qtforpython/PySide2/QtGui/QWindow.html#PySide2.QtGui.PySide2.Q
 https://doc.qt.io/qtforpython/PySide2/QtGui/QWindow.html#PySide2.QtGui.PySide2.QtGui.QWindow.raise_
 
 Apparently I tried `raise` already, but I wonder if I can manage to only raise when the relevant table has focus.
+
+* `Aux_Base.move_windows` is called every time the poker window moves.  `XTables.topify` is only called on creation of the HUD windows.
+* `Aux_Base.__init__` sets `Qt.WindowDoesNotAcceptFocus`.  Removing this allows us to make calls like `RequestActivate()`.
+* However, `qwindow.setFlags(qwindow.flags() | ~Qt.WindowDoesNotAcceptFocus)` in `topify` causes the HUD windows to not appear in the task bar.  However, it also prevents the mouseovers from working.  The former is on a subclass of `QWidget`, the latter is on the `QWindow` of that same widget (and only happens on HUD creation, in topify).
