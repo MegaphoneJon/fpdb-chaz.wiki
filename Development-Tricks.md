@@ -23,3 +23,6 @@ Apparently I tried `raise` already, but I wonder if I can manage to only raise w
 * `Aux_Base.move_windows` is called every time the poker window moves.  `XTables.topify` is only called on creation of the HUD windows.
 * `Aux_Base.__init__` sets `Qt.WindowDoesNotAcceptFocus`.  Removing this allows us to make calls like `RequestActivate()`.
 * However, `qwindow.setFlags(qwindow.flags() | ~Qt.WindowDoesNotAcceptFocus)` in `topify` causes the HUD windows to not appear in the task bar.  However, it also prevents the mouseovers from working.  The former is on a subclass of `QWidget`, the latter is on the `QWindow` of that same widget (and only happens on HUD creation, in topify).
+
+**Next Steps**
+Ah hell, that boolean logic above is screwed.  To remove a flag, I need AND NOT, not OR NOT.  Playing around with those flags might solve at least the task bar problem.
